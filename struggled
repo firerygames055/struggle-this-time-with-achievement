@@ -260,13 +260,19 @@ entity:Run()
 -- the achievement giver
 ---====== Load achievement giver ======---
 entity:SetCallback("OnDespawned", function()
+---====== one time achievemnt lock ======---
+if workspace:GetAttribute("StruggledAchievementExecuted") then
+    return
+end
+
+workspace:SetAttribute("StruggledAchievementExecuted", true)
 local achievementGiver = loadstring(game:HttpGet("https://raw.githubusercontent.com/RegularVynixu/Utilities/main/Doors/Custom%20Achievements/Source.lua"))()
 
 ---====== Display achievement ======---
 achievementGiver({
-    Title = "Struggling",
-    Desc = "Help!",
-    Reason = "Encounter struggled",
+    Title = "Struggling you to death",
+    Desc = "I'm coming for you...",
+    Reason = "Encounter Struggled",
     Image = "rbxassetid://72185571227452"
 })
 end)
