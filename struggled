@@ -81,7 +81,7 @@ entity:SetCallback("OnSpawned", function()
 	cue1.SoundId = "rbxassetid://1546975842"
 	cue1.Volume = 10
 	cue1.TimePosition = 0
-	cue1.PlaybackSpeed = 0.6
+	cue1.PlaybackSpeed = 0.5
 	cue1:Play()
 
 	local eq = Instance.new("EqualizerSoundEffect")
@@ -99,7 +99,17 @@ entity:SetCallback("OnDespawned", function()
 	s.Volume = 9999
 	s.PlaybackSpeed = 0.5
 	s:Play()
-end)
+
+--- load giver
+local achievementGiver = loadstring(game:HttpGet("https://raw.githubusercontent.com/RegularVynixu/Utilities/main/Doors/Custom%20Achievements/Source.lua"))()
+
+--- display
+achievementGiver({
+    Title = "I feast on your blood",
+    Desc = "Well thats harsh",
+    Reason = "Enounter sturggled",
+    Image = "rbxassetid://"
+})
 
 -- Death / Jumpscare
 entity:SetCallback("OnDamagePlayer", function(newHealth)
@@ -123,7 +133,7 @@ entity:SetCallback("OnDamagePlayer", function(newHealth)
 		local killSound = Instance.new("Sound")
 		killSound.Parent = workspace
 		killSound.PlaybackSpeed = 1
-		killSound.SoundId = "rbxassetid://18459521002"
+		killSound.SoundId = "rbxassetid://139162107746216"
 		killSound.Name = "Dear god death sound chat"
 		killSound.Volume = 10
 		killSound.Looped = true
@@ -146,7 +156,7 @@ entity:SetCallback("OnDamagePlayer", function(newHealth)
 		face.AnchorPoint = Vector2.new(0.5, 0.5)
 		face.Position = UDim2.new(0.5, 0, 0.589, 0)
 		face.Size = UDim2.new(0, 10, 0, 10)
-		face.Image = "rbxassetid://101914212937482"
+		face.Image = "rbxassetid://72185571227452"
 		face.BackgroundTransparency = 1
 
 		local text = Instance.new("ImageLabel", screenGui)
@@ -195,7 +205,7 @@ entity:SetCallback("OnDamagePlayer", function(newHealth)
 		task.spawn(function()
 			while not stopEffects do
 				face.Rotation = 10
-				face.Image = "rbxassetid://101914212937482"
+				face.Image = "rbxassetid://72185571227452"
 				task.wait(0)
 				face.Rotation = -10
 				task.wait(0)
@@ -227,7 +237,7 @@ entity:SetCallback("OnDamagePlayer", function(newHealth)
 			end
 		end)
 
-		-- Đợi và fade out
+		-- fade out
 		task.wait(zoomDuration)
 		stopEffects = true
 		killSound:Stop()
@@ -256,23 +266,3 @@ end)
 
 -- Run entity
 entity:Run()
-
--- the achievement giver
----====== Load achievement giver ======---
-entity:SetCallback("OnDespawned", function()
----====== one time achievemnt lock ======---
-if workspace:GetAttribute("StruggledAchievementExecuted") then
-    return
-end
-
-workspace:SetAttribute("StruggledAchievementExecuted", true)
-local achievementGiver = loadstring(game:HttpGet("https://raw.githubusercontent.com/RegularVynixu/Utilities/main/Doors/Custom%20Achievements/Source.lua"))()
-
----====== Display achievement ======---
-achievementGiver({
-    Title = "Struggling you to death",
-    Desc = "I'm coming for you...",
-    Reason = "Encounter Struggled",
-    Image = "rbxassetid://72185571227452"
-})
-end)
